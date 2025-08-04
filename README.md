@@ -1,45 +1,84 @@
-# ACMEVita
 
-Projeto de modelagem de dados e criação de uma API utilizando Python e qualquer framework de sua escolha (Flask, FastAPI, Django etc).
+# ACMEVita API
 
-**Este projeto é parte do processo de seleção de desenvolvedor backend da [Telavita](https://telavita.com.br).**
+API REST construída com **FastAPI**, **SQLAlchemy** e **SQLite** para gerenciamento de departamentos, colaboradores e dependentes.
 
-## Sobre o projeto
+---
 
-A ACMEVita está expandindo seus negócios e precisa de um sistema para gerenciar seus departamentos, colaboradores e dependentes.
+## Requisitos
 
-O seu único desenvolvedor backend está de ferias, você foi recrutado para finalizar este projeto, boa sorte!
+- Python 3.9+
+- pip
 
-### Requisitos
+---
 
-#### Como um Usuário da API eu gostaria de consultar todos os departamentos para visualizar a organização da ACMEVita.
+## Instalação e Configuração
 
-* Cada departamento deve possuir um *nome do departamento*.
-* A API deve responder com uma listagem de departamentos no formato JSON informando o *nome do departamento* de cada departamento.
+1. **Clone o repositório:**
 
-#### Como um Usuário da API eu gostaria de consultar todos os colaboradores de um departamento para visualizar a organização da ACMEVita.
+git clone https://github.com/seu-usuario/seu-repositorio.git
+cd seu-repositorio
 
-* Cada colaborador deve possuir um *nome completo*.
-* Cada colaborador deve pertencer a *um* departamento.
-* Cada colaborador pode possuir *nenhum, um ou mais* dependententes.
-* A API deve responder com uma listagem de colaboradores do departamento no formato JSON informando o *nome completo* de cada colaborador e a respectiva flag booleana `have_dependents` caso o colaborador possua *um ou mais dependentes*.
+2. **Crie e ative um ambiente virtual:**
 
-### Diferenciais
+python -m venv venv
+source venv/bin/activate      # Linux/macOS
+venv\Scripts\activate       # Windows
 
-* Testes unitários
-* Referência (Swagger ou similar)
-* Documentação e instruções de configuração
-* Separação das camadas de responsabilidade (modelagem de dados, serialização, regras de negócio, etc)
-* Conteinerização
+3. **Instale as dependências:**
 
-### Instruções
+pip install -r requirements.txt
 
-1. Faça um _fork_ ou download deste projeto.
-2. Trabalhe localmente no seu projeto, faça até o ponto que conseguir.
-3. Você está livre para organizar a estrutura do projeto como preferir.
-4. Você deve utilizar o framework escolhido para criar os endpoints da API.
-5. Você pode utilizar a ORM de sua preferência para modelagem de dados.
-6. Suba o seu projeto para o GitHub e habilite a funcionalidade de Issues.
-7. Nos envie o link para o seu projeto, **mesmo que não esteja finalizado!**
+## Executando a API
 
-**Qualquer dúvida, [entre em contato](mailto:jc@telavita.com.br)!**
+Rodar na linha de comando: uvicorn app.main:app --reload
+
+- Swagger UI: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- Redoc: [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
+
+---
+
+## 🛠️ Endpoints
+
+### Departamentos
+- `POST /departments/` – Criar novo departamento
+- `GET /departments/` – Listar todos os departamentos
+
+### Colaboradores
+- `POST /collaborators/` – Criar novo colaborador
+- `GET /collaborators/` – Listar todos os colaboradores
+
+### Dependentes
+- `POST /collaborators/{collaborator_id}/dependents/` – Criar dependente associado a um colaborador
+
+---
+
+## Testes
+
+1. Crie o arquivo `test_main.py` (já incluído no projeto).
+2. Execute os testes com: pytest test_main.py
+
+> Os testes usam um banco SQLite de teste (`test_api.db`) isolado do banco principal.
+
+---
+
+## Estrutura do Projeto
+
+```
+.
+├── crud.py                # Funções de acesso ao banco
+├── database.py            # Configuração do banco e modelos
+├── main.py                # Endpoints da API
+├── schemas.py             # Schemas Pydantic
+├── test_main.py           # Testes automatizados
+└── requirements.txt       # Dependências do projeto
+```
+
+---
+
+## Melhorias Futuras
+
+- Autenticação com JWT ou OAuth2
+- Paginação e ordenação de resultados
+- Testes com fixtures e cobertura
+- Deploy com Docker e Render/Heroku
