@@ -16,8 +16,7 @@ API REST construída com **FastAPI**, **SQLAlchemy** e **SQLite** para gerenciam
 
 1. **Clone o repositório:**
 
-git clone https://github.com/seu-usuario/seu-repositorio.git
-cd seu-repositorio
+git clone https://github.com/damnsara/projeto-vaga-backend
 
 2. **Crie e ative um ambiente virtual:**
 
